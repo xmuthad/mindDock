@@ -1,316 +1,223 @@
-# MindDock - Specification Document
+# MindDock 规格说明书
 
-## 1. Project Overview
+## 1. 项目概述
 
-- **Project Name**: MindDock
-- **Bundle Identifier**: com.minddock.app
-- **Core Functionality**: A collection app that allows users to save web page text content, Bilibili articles, and Xiaohongshu (Little Red Book) content for later reading.
-- **Target Users**: Users who want to organize and save online content from multiple platforms
-- **iOS Version Support**: iOS 12.0+
-- **macOS Version Support**: macOS 10.15+
+### 项目名称
+MindDock
 
----
+### 项目类型
+跨平台移动应用 (iOS / macOS / Android / Web)
 
-## 2. UI/UX Specification
+### 核心功能
+MindDock 是一款个人收藏管理应用，帮助用户收集、整理和回顾来自不同来源（网页、Bilibili、小红书）的内容，支持标签分类、数据统计和导出功能。
 
-### Screen Structure
-
-1. **Home Screen** - Main screen with tabbed navigation
-2. **Add Collection Screen** - Modal bottom sheet for adding new content
-3. **Collection Detail Screen** - View full content of a saved item
-4. **Settings Screen** - App settings (placeholder for future)
-
-### Navigation Structure
-- Bottom Navigation Bar with 3 tabs:
-  - All Collections (home icon)
-  - Favorites (heart icon)
-  - Settings (gear icon)
-- Modal bottom sheet for adding new content (FAB button)
-
-### Screen Hierarchy
-```
-App
-├── Home Screen (Tab 1 - All)
-│   ├── Collection List (filterable by source)
-│   └── Collection Detail Screen (push)
-├── Favorites Screen (Tab 2 - Favorites)
-│   └── Collection Detail Screen (push)
-├── Settings Screen (Tab 3 - Settings)
-└── Add Collection (Modal Bottom Sheet)
-```
-
-### Visual Design
-
-#### Color Palette
-- **Primary**: #6366F1 (Indigo)
-- **Primary Variant**: #4F46E5 (Darker Indigo)
-- **Secondary**: #F59E0B (Amber)
-- **Background**: #F9FAFB (Light Gray)
-- **Surface**: #FFFFFF (White)
-- **Error**: #EF4444 (Red)
-- **On Primary**: #FFFFFF (White)
-- **On Background**: #111827 (Near Black)
-- **On Surface**: #374151 (Dark Gray)
-- **Text Secondary**: #6B7280 (Gray)
-
-#### Platform Colors
-- **Bilibili**: #00A1D6 (Pink/Blue)
-- **Xiaohongshu**: #FF2442 (Red)
-
-#### Typography
-- **Font Family**: SF Pro (system default)
-- **Heading 1**: 24px, Bold, #111827
-- **Heading 2**: 20px, SemiBold, #111827
-- **Body**: 16px, Regular, #374151
-- **Body Small**: 14px, Regular, #6B7280
-- **Caption**: 12px, Regular, #9CA3AF
-
-#### Spacing System (8pt grid)
-- **xs**: 4px
-- **sm**: 8px
-- **md**: 16px
-- **lg**: 24px
-- **xl**: 32px
-- **xxl**: 48px
-
-### Widget Specifications
-
-#### Collection Card
-- Height: Auto (content-based)
-- Padding: 16px
-- Border Radius: 12px
-- Background: White
-- Shadow: 0px 1px 3px rgba(0,0,0,0.1)
-- Contains:
-  - Source badge (platform icon + name, 8px padding, rounded)
-  - Title (Heading 2, max 2 lines, ellipsis)
-  - Content preview (Body, max 3 lines, ellipsis)
-  - Timestamp (Caption, bottom-right)
-  - Favorite icon (top-right, 24x24)
-
-#### Source Badge
-- Padding: 4px horizontal, 2px vertical
-- Border Radius: 6px
-- Font: Caption, Bold
-- Colors by platform:
-  - Web: #6B7280 background, #FFFFFF text
-  - Bilibili: #00A1D6 background, #FFFFFF text
-  - Xiaohongshu: #FF2442 background, #FFFFFF text
-
-#### Floating Action Button
-- Size: 56x56px
-- Background: Primary (#6366F1)
-- Icon: Plus, 24px, White
-- Shadow: 0px 4px 12px rgba(99, 102, 241, 0.4)
-
-#### Bottom Sheet (Add Collection)
-- Border Radius: 24px (top corners)
-- Background: White
-- Handle: 40px width, 4px height, #D1D5DB, centered
-- Content padding: 24px
-- Options:
-  - Web Page (icon: language, label: "Web Page")
-  - Bilibili Article (icon: video, label: "Bilibili Article")
-  - Xiaohongshu (icon: book, label: "Xiaohongshu")
-
-#### Empty State
-- Icon: 80x80px, #D1D5DB
-- Title: Heading 2, #374151
-- Subtitle: Body, #6B7280
-- Centered vertically
+### 目标用户
+- 需要整理大量网络收藏的用户
+- 喜欢从小红书、Bilibili 等平台保存内容的用户
+- 需要对收藏进行分类和统计的用户
 
 ---
 
-## 3. Functionality Specification
+## 2. 技术规格
 
-### Core Features
+### 框架与语言
+- **Framework**: Flutter 3.x
+- **Language**: Dart 3.x
+- **Min iOS Version**: 12.0
+- **Min macOS Version**: 10.14
 
-#### F1: Add Web Page Collection (Priority: High)
-- User taps FAB → selects "Web Page"
-- Input fields:
-  - URL (required, validated)
-  - Title (optional, auto-fetched if empty)
-  - Content (required, multi-line text area)
-- Save action stores to local database
+### 状态管理
+- **Pattern**: BLoC (Business Logic Component)
+- **Library**: flutter_bloc ^8.x
 
-#### F2: Add Bilibili Article Collection (Priority: High)
-- User taps FAB → selects "Bilibili Article"
-- Input fields:
-  - Article URL (required)
-  - Title (optional)
-  - Notes (optional, multi-line)
-- Extract article ID from URL
+### 数据持久化
+- **Database**: SQLite (sqflite)
+- **File Storage**: 本地文件系统 (path_provider)
 
-#### F3: Add Xiaohongshu Collection (Priority: High)
-- User taps FAB → selects "Xiaohongshu"
-- Input fields:
-  - Note URL (required)
-  - Title (optional)
-  - Notes (optional)
-- Extract note ID from URL
-
-#### F4: View All Collections (Priority: High)
-- Display all collections sorted by creation date (newest first)
-- Pull-to-refresh functionality
-- Filter by source type (All, Web, Bilibili, Xiaohongshu)
-
-#### F5: Favorite/Unfavorite Collection (Priority: Medium)
-- Tap heart icon to toggle favorite status
-- Heart icon fills when favorited
-- Favorites tab shows only favorited items
-
-#### F6: Delete Collection (Priority: Medium)
-- Swipe left on card to reveal delete action
-- Confirmation dialog before deletion
-- Soft delete (mark as deleted, not physically removed)
-
-#### F7: View Collection Detail (Priority: High)
-- Tap card to open detail screen
-- Full content displayed
-- Share button in app bar
-- Delete button in app bar
-
-### User Interactions
-- Tap: Select/open items
-- Long press: Show context menu (future)
-- Swipe left: Delete action
-- Pull down: Refresh list
-- FAB tap: Open add collection sheet
-
-### Data Handling
-
-#### Local Storage (SQLite)
-- Database name: minddock.db
-- Table: collections
-  - id (INTEGER PRIMARY KEY AUTOINCREMENT)
-  - source_type (TEXT: 'web', 'bilibili', 'xiaohongshu')
-  - url (TEXT)
-  - title (TEXT)
-  - content (TEXT)
-  - is_favorite (INTEGER: 0 or 1)
-  - created_at (TEXT: ISO8601)
-  - updated_at (TEXT: ISO8601)
-
-### State Management
-- **Approach**: BLoC (Business Logic Component) pattern
-- **Packages**:
-  - flutter_bloc: ^8.1.3
-  - equatable: ^2.0.5
-
-### Error Handling
-- Network errors: Show snackbar with retry option
-- Database errors: Show error dialog, log to console
-- Validation errors: Inline error messages below fields
-- Empty states: Friendly illustration with action button
+### 依赖管理
+- **Manager**: Pub (pubspec.yaml)
+- **Key Dependencies**:
+  - flutter_bloc: 状态管理
+  - sqflite: SQLite 数据库
+  - path_provider: 文件路径
+  - share_plus: 分享功能
+  - file_picker: 文件选择
+  - url_launcher: URL 打开
+  - intl: 日期格式化
+  - equatable: 值相等比较
+  - shared_preferences: 主题偏好
 
 ---
 
-## 4. Technical Specification
+## 3. 数据模型
 
-### Required Packages
-```yaml
-dependencies:
-  flutter_bloc: ^8.1.3
-  equatable: ^2.0.5
-  sqflite: ^2.3.0
-  path: ^1.8.3
-  intl: ^0.19.0
-  share_plus: ^7.2.1
-  url_launcher: ^6.2.1
+### Collection (收藏)
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | int? | 主键 (自增) |
+| sourceType | SourceType | 来源类型 (web/bilibili/xiaohongshu) |
+| url | String? | 来源 URL |
+| title | String | 标题 |
+| content | String | 内容/笔记 |
+| htmlContent | String? | 原始 HTML |
+| screenshotPath | String? | 截图文件路径 |
+| imagePaths | List<String> | 图片路径列表 |
+| contentType | ContentType | 内容类型 (text/screenshot/html) |
+| isFavorite | bool | 是否收藏 |
+| tagIds | List<int> | 标签 ID 列表 |
+| createdAt | DateTime | 创建时间 |
+| updatedAt | DateTime | 更新时间 |
 
-dev_dependencies:
-  flutter_lints: ^3.0.1
-```
+### Tag (标签)
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | int? | 主键 (自增) |
+| name | String | 标签名称 |
+| color | int | 颜色值 |
 
-### Project Structure
+### 数据库表
+- `collections`: 收藏主表
+- `tags`: 标签表
+- `collection_tags`: 收藏-标签关联表 (多对多)
+
+---
+
+## 4. 功能模块
+
+### 4.1 收藏管理
+- [x] 创建收藏 (手动输入 / URL 解析)
+- [x] 查看收藏列表 (支持分页)
+- [x] 查看收藏详情
+- [x] 编辑收藏
+- [x] 删除收藏 (同时清理关联文件)
+- [x] 收藏/取消收藏
+
+### 4.2 筛选与排序
+- [x] 按来源筛选 (Web / Bilibili / 小红书)
+- [x] 按标签筛选
+- [x] 按时间排序 (最新/最旧)
+- [x] 按标题排序 (A-Z / Z-A)
+- [x] 搜索收藏
+
+### 4.3 标签系统
+- [x] 创建标签 (自定义名称和颜色)
+- [x] 为收藏添加/移除标签
+- [x] 删除标签 (同时清理关联)
+- [x] 按标签筛选收藏
+
+### 4.4 导出功能
+- [x] 导出为 JSON
+- [x] 导出为 Markdown
+- [x] 导出为纯文本
+- [x] 分享导出文件
+
+### 4.5 导入功能
+- [x] 从 JSON 文件导入
+- [x] URL 重复检查
+- [x] 导入结果反馈
+
+### 4.6 数据统计
+- [x] 总收藏数
+- [x] 收藏数
+- [x] 来源分布统计
+- [x] 内容类型分布
+- [x] 趋势统计 (今日/本周/本月)
+
+### 4.7 主题
+- [x] 浅色主题
+- [x] 深色主题
+- [x] 主题切换
+
+### 4.8 用户界面
+- [x] 底部导航 (全部/收藏/设置)
+- [x] 空状态展示
+- [x] 加载状态
+- [x] 错误处理与重试
+- [x] 截图预览与缩放
+- [x] 图片预览与缩放
+
+---
+
+## 5. 架构设计
+
+### 分层结构
 ```
 lib/
-├── main.dart
-├── app.dart
+├── main.dart                 # 应用入口
+├── app.dart                  # 应用配置
 ├── config/
-│   └── theme.dart
-├── models/
-│   └── collection.dart
-├── repositories/
+│   └── theme.dart           # 主题配置
+├── models/                   # 数据模型
+│   ├── collection.dart
+│   ├── tag.dart
+│   ├── sort_type.dart
+│   └── collection_stats.dart
+├── services/                 # 服务层
+│   ├── database_service.dart
+│   └── export_service.dart
+├── repositories/              # 数据仓库
 │   └── collection_repository.dart
-├── services/
-│   └── database_service.dart
-├── blocs/
+├── blocs/                     # 业务逻辑
 │   ├── collection/
 │   │   ├── collection_bloc.dart
 │   │   ├── collection_event.dart
 │   │   └── collection_state.dart
-│   └── tab/
-│       └── tab_bloc.dart
-├── screens/
+│   ├── statistics/
+│   │   ├── statistics_bloc.dart
+│   │   ├── statistics_event.dart
+│   │   └── statistics_state.dart
+│   └── theme/
+│       ├── theme_bloc.dart
+│       ├── theme_event.dart
+│       └── theme_state.dart
+├── screens/                   # 页面
 │   ├── home_screen.dart
 │   ├── favorites_screen.dart
 │   ├── settings_screen.dart
-│   └── collection_detail_screen.dart
-└── widgets/
-    ├── collection_card.dart
-    ├── source_badge.dart
+│   ├── statistics_screen.dart
+│   ├── collection_detail_screen.dart
+│   └── edit_collection_screen.dart
+└── widgets/                    # 组件
     ├── add_collection_sheet.dart
-    └── empty_state.dart
+    ├── collection_card.dart
+    ├── collection_list_view.dart
+    ├── empty_state.dart
+    ├── source_badge.dart
+    ├── tag_widgets.dart
+    └── error_boundary.dart
 ```
 
-### Platform Channels
-- None required for initial version
-
-### Navigation
-- Standard Navigator 1.0 with named routes
-- Modal bottom sheet for add collection
-
-### Asset Requirements
-- App icon: 1024x1024px (generate all sizes)
-- Platform icons: Built-in Material/Cupertino icons
-- Empty state illustration: Built with Flutter widgets
+### 数据流
+```
+UI → Event → BLoC → Repository → Service (Database/Export)
+                     ↓
+              State (emit)
+                     ↓
+                   UI
+```
 
 ---
 
-## 5. Implementation Notes
+## 6. 已知限制与待优化项
 
-### Database Schema
-```sql
-CREATE TABLE collections (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  source_type TEXT NOT NULL,
-  url TEXT,
-  title TEXT,
-  content TEXT,
-  is_favorite INTEGER DEFAULT 0,
-  created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
+### 已识别问题
+1. 批量删除功能未实现
+2. 收藏访问历史未记录
+3. 无多语言支持
+4. 无密码锁定功能
+5. 无备份/恢复功能
 
-CREATE INDEX idx_source_type ON collections(source_type);
-CREATE INDEX idx_is_favorite ON collections(is_favorite);
-CREATE INDEX idx_created_at ON collections(created_at);
-```
+### 性能考虑
+1. 大量收藏时建议添加分页
+2. 图片懒加载可优化内存使用
+3. 数据库索引已优化
 
-### Sample Data (for testing)
-```dart
-final sampleCollections = [
-  Collection(
-    sourceType: 'web',
-    title: 'Flutter Best Practices',
-    content: 'Important tips for Flutter development...',
-    url: 'https://flutter.dev',
-    createdAt: DateTime.now(),
-  ),
-  Collection(
-    sourceType: 'bilibili',
-    title: '2024 Tech Trends',
-    content: 'Video article about technology trends...',
-    url: 'https://bilibili.com/article/123',
-    createdAt: DateTime.now().subtract(Duration(days: 1)),
-  ),
-  Collection(
-    sourceType: 'xiaohongshu',
-    title: 'Travel Guide to Japan',
-    content: 'Amazing places to visit in Japan...',
-    url: 'https://xiaohongshu.com/note/456',
-    createdAt: DateTime.now().subtract(Duration(days: 2)),
-  ),
-];
-```
+---
+
+## 7. 版本历史
+
+| 版本 | 日期 | 更新内容 |
+|------|------|---------|
+| 1.0.0 | - | 初始版本，支持基础收藏管理 |
+| 1.1.0 | - | 添加标签系统、深色模式、导入导出 |
+| 1.2.0 | - | 添加数据统计、编辑功能、文件清理 |

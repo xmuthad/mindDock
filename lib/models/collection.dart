@@ -15,6 +15,7 @@ class Collection extends Equatable {
   final List<String> imagePaths;
   final ContentType contentType;
   final bool isFavorite;
+  final List<int> tagIds;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -29,6 +30,7 @@ class Collection extends Equatable {
     this.imagePaths = const [],
     this.contentType = ContentType.text,
     this.isFavorite = false,
+    this.tagIds = const [],
     required this.createdAt,
     required this.updatedAt,
   });
@@ -44,6 +46,7 @@ class Collection extends Equatable {
     List<String>? imagePaths,
     ContentType? contentType,
     bool? isFavorite,
+    List<int>? tagIds,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -58,6 +61,7 @@ class Collection extends Equatable {
       imagePaths: imagePaths ?? this.imagePaths,
       contentType: contentType ?? this.contentType,
       isFavorite: isFavorite ?? this.isFavorite,
+      tagIds: tagIds ?? this.tagIds,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -135,6 +139,7 @@ class Collection extends Equatable {
         imagePaths,
         contentType,
         isFavorite,
+        tagIds,
         createdAt,
         updatedAt,
       ];

@@ -1,11 +1,22 @@
 # Miscellaneous
 *.log
 *.swp
+*.swo
+*~
+.lock
+.lock.bak
+*.tmp
+*.bak
 .atom/
 .buildlog/
 .history
 .svn/
 migrate_working_dir/
+
+# AI Coding Assistants
+.trae/
+.claude/
+.ai/
 
 # IntelliJ related
 *.iml
@@ -16,13 +27,6 @@ migrate_working_dir/
 # VS Code related
 .vscode/
 
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-Icon
-._*
-
 # Flutter/Dart/Pub
 .dart_tool/
 .flutter-plugins
@@ -30,43 +34,64 @@ Icon
 .packages
 .pub-cache/
 .pub/
-pubspec.lock
-
-# Build related - DO NOT COMMIT
 build/
-/android/app/debug
-/android/app/profile
-/android/app/release
-/android/.gradle/
-/android/captures/
-/android/gradlew
-/android/gradlew.bat
-/android/local.properties
-/ios/Pods/
-/ios/.symlinks/
-/ios/Podfile.lock
-/ios/Flutter/Flutter.framework
-/ios/Flutter/Flutter.podspec
-/ios/Flutter/Generated.xcconfig
-/ios/Flutter/app.flx
-/ios/Flutter/app.zip
-/ios/Flutter/flutter_assets/
-/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
-/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
-/macos/Flutter/GeneratedPluginRegistrant.swift
-/macos/Flutter/Flutter-Debug.xcconfig
-/macos/Flutter/Flutter-Release.xcconfig
-/macos/Pods/
-/macos/Podfile.lock
-/macos/.symlinks/
-/windows/CMakeLists.txt
-/windows/cmake_install.cmake
-/windows/flutter/ephemeral/
-/windows/runner/CMakeLists.txt
-/linux/CMakeLists.txt
-/linux/cmake_install.cmake
-/linux/flutter/ephemeral/
-/linux/flutter/ephemeral/.plugin_symlinks/
+
+# Dependencies - DO NOT IGNORE pubspec.lock
+# pubspec.lock is intentionally NOT ignored to ensure reproducible builds
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Podfile.lock
+ios/Podfile.lock.json
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Flutter/flutter_assets/
+ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+DerivedData/
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace
+xcuserdata/
+*.pbxproj
+!default.pbxproj
+*.xccheckout
+*.moved-aside
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Android
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/app/build/
+
+# Windows
+windows/CMakeLists.txt
+windows/cmake_install.cmake
+windows/flutter/ephemeral/
+windows/runner/CMakeLists.txt
+
+# Linux
+linux/CMakeLists.txt
+linux/cmake_install.cmake
+linux/flutter/ephemeral/
+linux/flutter/ephemeral/.plugin_symlinks/
 
 # Symbolication related
 app.*.symbols
@@ -77,34 +102,10 @@ app.*.map.json
 # Test related
 coverage/
 
-# Temporary files
-*.lock
-*.tmp
-*.bak
-*.swp
-*~
-
-# CMake
-cmake_install.cmake
-CMakeCache.txt
-
 # Gradle
 .gradle/
 gradle-app.setting
 
-# Xcode
-*.pbxproj
-!default.pbxproj
-*.xccheckout
-*.moved-aside
-DerivedData/
-*.hmap
-*.ipa
-*.xcuserstate
-project.xcworkspace
-xcuserdata/
-
-# Fastlane
-ios/Podfile.lock.json
-ios/Pods/
-android/app/build/
+# Temporary files
+*.swp
+*~

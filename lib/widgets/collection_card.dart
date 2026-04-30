@@ -121,7 +121,7 @@ class CollectionCard extends StatelessWidget {
                     if (collection.url != null && collection.url!.isNotEmpty)
                       Expanded(
                         child: Text(
-                          collection.url ?? '',
+                          collection.url!,
                           style: const TextStyle(
                             fontSize: 12,
                             color: AppTheme.textCaption,

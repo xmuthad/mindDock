@@ -115,6 +115,37 @@ class _AddCollectionSheetState extends State<AddCollectionSheet> {
     );
   }
 
+  void _viewScreenshotFullScreen(BuildContext context, String imagePath) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.black,
+        insetPadding: EdgeInsets.zero,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            InteractiveViewer(
+              minScale: 0.5,
+              maxScale: 4.0,
+              child: Image.file(
+                File(imagePath),
+                fit: BoxFit.contain,
+              ),
+            ),
+            Positioned(
+              top: 40,
+              right: 16,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: Colors.white, size: 28),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _selectSource(SourceType source) {
     setState(() {
       _selectedSource = source;
@@ -788,43 +819,47 @@ class _AddCollectionSheetState extends State<AddCollectionSheet> {
                                   builder: (context, snapshot) {
                                     if (snapshot.hasData) {
                                       final file = snapshot.data!;
-                                      return Image.file(
-                                        file,
-                                        height: 200,
-                                        width: double.infinity,
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stackTrace) {
-                                          debugPrint(
-                                              'Screenshot load error: $error');
-                                          debugPrint(
-                                              'Stack trace: $stackTrace');
-                                          return Container(
-                                            height: 200,
-                                            color: Colors.grey[300],
-                                            child: Center(
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  const Icon(
-                                                    Icons.broken_image,
-                                                    color: Colors.grey,
-                                                    size: 48,
-                                                  ),
-                                                  const SizedBox(height: 8),
-                                                  Text(
-                                                    'Failed to load screenshot',
-                                                    style: TextStyle(
-                                                      color: Colors.grey[600],
-                                                      fontSize: 12,
+                                      return GestureDetector(
+                                        onTap: () => _viewScreenshotFullScreen(
+                                            context, file.path),
+                                        child: Image.file(
+                                          file,
+                                          height: 200,
+                                          width: double.infinity,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                            debugPrint(
+                                                'Screenshot load error: $error');
+                                            debugPrint(
+                                                'Stack trace: $stackTrace');
+                                            return Container(
+                                              height: 200,
+                                              color: Colors.grey[300],
+                                              child: Center(
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.broken_image,
+                                                      color: Colors.grey,
+                                                      size: 48,
                                                     ),
-                                                  ),
-                                                ],
+                                                    const SizedBox(height: 8),
+                                                    Text(
+                                                      'Failed to load screenshot',
+                                                      style: TextStyle(
+                                                        color: Colors.grey[600],
+                                                        fontSize: 12,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                          );
-                                        },
+                                            );
+                                          },
+                                        ),
                                       );
                                     } else {
                                       return Container(
