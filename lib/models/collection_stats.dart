@@ -1,4 +1,6 @@
-class CollectionStats {
+import 'package:equatable/equatable.dart';
+
+class CollectionStats extends Equatable {
   final int totalCollections;
   final int totalFavorites;
   final Map<String, int> bySourceType;
@@ -28,4 +30,15 @@ class CollectionStats {
       today: 0,
     );
   }
+
+  @override
+  List<Object?> get props => [
+        totalCollections,
+        totalFavorites,
+        bySourceType,
+        byContentType,
+        thisWeek,
+        thisMonth,
+        today,
+      ];
 }
